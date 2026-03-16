@@ -7,8 +7,7 @@ import { sellerApi } from '@/lib/seller-api';
 import { StatCard } from '@/components/dashboard/StatCard';
 import { RevenueChart } from '@/components/dashboard/RevenueChart';
 import { Skeleton } from '@/components/ui/card';
-import { Badge, ORDER_STATUS_COLORS } from '@/lib/utils';
-import { formatPrice, formatDate } from '@/lib/utils';
+import { ORDER_STATUS_COLORS, formatPrice, formatDate } from '@/lib/utils';
 import Link from 'next/link';
 
 export default function SellerDashboardPage() {

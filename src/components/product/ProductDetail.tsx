@@ -18,7 +18,7 @@ interface Props {
 }
 
 export function ProductDetail({ product }: Props) {
-  const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(product.variants[0] || null);
+  const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(product.variants?.[0] || null);
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
   const [adding, setAdding] = useState(false);
@@ -27,7 +27,7 @@ export function ProductDetail({ product }: Props) {
   const { isAuthenticated, user } = useAuthStore();
   const { toast } = useToast();
 
-  const price = selectedVariant?.price ?? product.basePrice;
+  const price = Number(selectedVariant?.price ?? product.basePrice);
   const stock = selectedVariant?.stock ?? 0;
 
   const handleAddToCart = async () => {
@@ -135,7 +135,7 @@ export function ProductDetail({ product }: Props) {
                 />
               ))}
             </div>
-            <span className="text-sm font-medium">{product.avgRating.toFixed(1)}</span>
+            <span className="text-sm font-medium">{Number(product.avgRating).toFixed(1)}</span>
             <span className="text-sm text-muted-foreground">({product.totalReviews} reviews)</span>
             <span className="text-sm text-muted-foreground">· {product.totalSold} sold</span>
           </div>

@@ -56,7 +56,7 @@ export default function OrdersPage() {
                   <div className="flex flex-wrap gap-2 mt-2">
                     {order.items?.slice(0,3).map((item: any) => (
                       <span key={item.id} className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded">
-                        {item.name.split(' - ')[0].slice(0,20)}... ×{item.quantity}
+                        {(item.name || '').split(' - ')[0].slice(0,20)}... x{item.quantity}
                       </span>
                     ))}
                     {order.items?.length > 3 && <span className="text-xs text-muted-foreground">+{order.items.length - 3} more</span>}

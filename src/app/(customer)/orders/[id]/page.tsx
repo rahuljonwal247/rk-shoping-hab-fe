@@ -102,7 +102,7 @@ export default function OrderDetailPage({ params }: { params: { id: string } }) 
                 <p className="text-sm font-medium line-clamp-1">{item.name}</p>
                 <p className="text-xs text-muted-foreground">Qty: {item.quantity}</p>
               </div>
-              <span className="text-sm font-medium shrink-0">{formatPrice(item.price * item.quantity)}</span>
+              <span className="text-sm font-medium shrink-0">{formatPrice(Number(item.price) * Number(item.quantity))}</span>
             </div>
           ))}
         </div>

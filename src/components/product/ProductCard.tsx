@@ -26,7 +26,7 @@ export function ProductCard({ product }: Props) {
 
   const primaryImage = product.images.find((i) => i.isPrimary) || product.images[0];
   const lowestVariant = product.variants?.sort((a, b) => a.price - b.price)[0];
-  const price = lowestVariant?.price ?? product.basePrice;
+  const price = Number(lowestVariant?.price ?? product.basePrice);
   const isOnSale = product.comparePrice && product.comparePrice > price;
   const discount = isOnSale
     ? Math.round(((product.comparePrice! - price) / product.comparePrice!) * 100)
@@ -62,17 +62,20 @@ export function ProductCard({ product }: Props) {
     } catch {}
   };
 
+  const [imgError, setImgError] = useState(false);
+
   return (
-    <Link href={`/products/${product.slug}`} className="product-card">
+    <Link href={`/products/${product.slug}`} className="product-card group">
       {/* Image */}
       <div className="relative aspect-square bg-muted overflow-hidden">
-        {primaryImage ? (
+        {primaryImage && !imgError ? (
           <Image
             src={primaryImage.url}
             alt={primaryImage.altText || product.name}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+            onError={() => setImgError(true)}
           />
         ) : (
           <div className="flex items-center justify-center h-full bg-muted text-muted-foreground text-sm">
@@ -134,7 +137,7 @@ export function ProductCard({ product }: Props) {
 
         <div className="flex items-center gap-1 mb-2">
           <Star className="h-3 w-3 text-amber-400 fill-amber-400" />
-          <span className="text-xs font-medium">{product.avgRating.toFixed(1)}</span>
+          <span className="text-xs font-medium">{Number(product.avgRating).toFixed(1)}</span>
           <span className="text-xs text-muted-foreground">({product.totalReviews})</span>
         </div>
 
@@ -142,7 +145,7 @@ export function ProductCard({ product }: Props) {
           <span className="font-semibold text-sm">${price.toFixed(2)}</span>
           {isOnSale && (
             <span className="text-xs text-muted-foreground line-through">
-              ${product.comparePrice!.toFixed(2)}
+              ${Number(product.comparePrice!).toFixed(2)}
             </span>
           )}
         </div>

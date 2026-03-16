@@ -93,7 +93,7 @@ export function Navbar() {
                       <Avatar className="h-8 w-8">
                         <AvatarImage src={user.avatar} alt={user.firstName} />
                         <AvatarFallback className="text-xs bg-foreground text-background">
-                          {user.firstName[0]}{user.lastName[0]}
+                          {user.firstName?.[0] || ''}{user.lastName?.[0] || ''}
                         </AvatarFallback>
                       </Avatar>
                     </button>

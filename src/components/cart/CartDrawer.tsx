@@ -26,9 +26,10 @@ export function CartDrawer() {
     } catch { toast({ title: 'Failed to remove', variant: 'destructive' }); }
   };
 
-  const shipping = total >= 50 ? 0 : 4.99;
-  const tax = total * 0.08;
-  const orderTotal = total + shipping + tax;
+  const numTotal = Number(total) || 0;
+  const shipping = numTotal >= 50 ? 0 : 4.99;
+  const tax = numTotal * 0.08;
+  const orderTotal = numTotal + shipping + tax;
 
   return (
     <>
@@ -83,7 +84,7 @@ export function CartDrawer() {
                       <button onClick={() => handleQty(item.id, item.quantity + 1)} disabled={item.quantity >= item.variant.stock} className="px-2 py-1 hover:bg-muted text-sm disabled:opacity-40">+</button>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-sm">{formatPrice(item.variant.price * item.quantity)}</span>
+                      <span className="font-semibold text-sm">{formatPrice(Number(item.variant.price) * Number(item.quantity))}</span>
                       <button onClick={() => handleRemove(item.id)} className="p-1 text-muted-foreground hover:text-destructive transition-colors">
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -116,7 +117,7 @@ export function CartDrawer() {
             </div>
             {shipping > 0 && (
               <p className="text-xs text-center text-muted-foreground">
-                Add {formatPrice(50 - total)} more for free shipping
+                Add {formatPrice(50 - numTotal)} more for free shipping
               </p>
             )}
             <Button className="w-full gap-2" size="lg" asChild onClick={closeCart}>

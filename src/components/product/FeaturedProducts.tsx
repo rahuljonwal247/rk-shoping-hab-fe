@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 export function FeaturedProducts() {
   const { data, isLoading } = useQuery({
     queryKey: ['products', 'featured'],
-    queryFn: () => productsApi.list({ featured: true, limit: 8 }).then((r) => r.data.data),
+    queryFn: () => productsApi.list({ featured: true, limit: 8, search: 't-shirt' }).then((r) => r.data.data),
   });
 
   return (

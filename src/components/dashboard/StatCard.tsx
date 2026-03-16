@@ -12,7 +12,7 @@ interface Props {
 }
 
 export function StatCard({ title, value, icon, change, isCurrency, description }: Props) {
-  const displayValue = isCurrency ? formatPrice(Number(value)) : value.toLocaleString();
+  const displayValue = isCurrency ? formatPrice(Number(value)) : Number(value).toLocaleString();
 
   return (
     <div className="bg-card border border-border rounded-xl p-5">
@@ -27,7 +27,7 @@ export function StatCard({ title, value, icon, change, isCurrency, description }
       {change !== undefined && (
         <div className={cn('flex items-center gap-1 mt-3 text-xs font-medium', change > 0 ? 'text-green-600' : change < 0 ? 'text-red-500' : 'text-muted-foreground')}>
           {change > 0 ? <TrendingUp className="h-3.5 w-3.5" /> : change < 0 ? <TrendingDown className="h-3.5 w-3.5" /> : <Minus className="h-3.5 w-3.5" />}
-          <span>{Math.abs(change).toFixed(1)}% vs last month</span>
+          <span>{Math.abs(Number(change)).toFixed(1)}% vs last month</span>
         </div>
       )}
     </div>

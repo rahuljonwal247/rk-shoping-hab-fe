@@ -39,7 +39,7 @@ export function ReviewList({ productId }: Props) {
   const distribution: any[] = data?.distribution || [];
 
   const avgRating = reviews.length
-    ? reviews.reduce((s: number, r: any) => s + r.rating, 0) / reviews.length
+    ? reviews.reduce((s: number, r: any) => s + Number(r.rating || 0), 0) / reviews.length
     : 0;
 
   return (

@@ -44,9 +44,10 @@ export default function CheckoutPage() {
     if (def && !selectedAddress) setSelectedAddress(def.id);
   }, [addresses]);
 
-  const shipping = total >= 50 ? 0 : 4.99;
-  const tax = total * 0.08;
-  const orderTotal = total + shipping + tax;
+  const numTotal = Number(total) || 0;
+  const shipping = numTotal >= 50 ? 0 : 4.99;
+  const tax = numTotal * 0.08;
+  const orderTotal = numTotal + shipping + tax;
 
   const orderMutation = useMutation({
     mutationFn: () => ordersApi.place({
@@ -98,7 +99,7 @@ export default function CheckoutPage() {
         {(['address', 'review'] as Step[]).map((s, i) => (
           <div key={s} className="flex items-center gap-2">
             {i > 0 && <div className="h-px w-8 bg-border" />}
-            <div className={`flex items-center gap-2 text-sm font-medium ${step === s ? 'text-foreground' : step === 'done' || (s === 'address' && step === 'review') ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
+            <div className={`flex items-center gap-2 text-sm font-medium ${step === s ? 'text-foreground' : (s === 'address' && step === 'review') ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
               <div className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold border-2 ${step === s ? 'border-foreground bg-foreground text-background' : 'border-border'}`}>
                 {i + 1}
               </div>
@@ -175,7 +176,7 @@ export default function CheckoutPage() {
                       <p className="font-medium text-sm line-clamp-1">{item.product.name}</p>
                       <p className="text-xs text-muted-foreground">{item.variant.name} × {item.quantity}</p>
                     </div>
-                    <span className="font-semibold text-sm shrink-0">{formatPrice(item.variant.price * item.quantity)}</span>
+                    <span className="font-semibold text-sm shrink-0">{formatPrice(Number(item.variant.price) * Number(item.quantity))}</span>
                   </div>
                 ))}
               </div>

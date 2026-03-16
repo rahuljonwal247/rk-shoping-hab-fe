@@ -29,9 +29,10 @@ export default function CartPage() {
     catch { toast({ title: 'Failed', variant: 'destructive' }); }
   };
 
-  const shipping = total >= 50 ? 0 : 4.99;
-  const tax = total * 0.08;
-  const orderTotal = total + shipping + tax;
+  const numTotal = Number(total) || 0;
+  const shipping = numTotal >= 50 ? 0 : 4.99;
+  const tax = numTotal * 0.08;
+  const orderTotal = numTotal + shipping + tax;
 
   if (!isAuthenticated) {
     return (
@@ -77,7 +78,7 @@ export default function CartPage() {
                     <button onClick={() => handleQty(item.id, item.quantity + 1)} disabled={item.quantity >= item.variant.stock} className="px-3 py-1.5 hover:bg-muted text-sm disabled:opacity-40">+</button>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-semibold">{formatPrice(item.variant.price * item.quantity)}</span>
+                    <span className="font-semibold">{formatPrice(Number(item.variant.price) * Number(item.quantity))}</span>
                     <button onClick={() => handleRemove(item.id)} className="text-muted-foreground hover:text-destructive transition-colors">
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -104,7 +105,7 @@ export default function CartPage() {
             </div>
             {shipping > 0 && (
               <p className="text-xs text-center text-muted-foreground mt-3">
-                Add {formatPrice(50 - total)} for free shipping
+                Add {formatPrice(50 - numTotal)} for free shipping
               </p>
             )}
             <Button className="w-full mt-4 gap-2" size="lg" asChild>

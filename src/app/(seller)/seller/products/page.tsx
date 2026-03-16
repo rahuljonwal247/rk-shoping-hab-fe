@@ -63,7 +63,7 @@ export default function SellerProductsPage() {
             </thead>
             <tbody>
               {products.map((product: any) => {
-                const totalStock = product.variants?.reduce((s: number, v: any) => s + (v.stock || 0), 0) || 0;
+                const totalStock = product.variants?.reduce((s: number, v: any) => s + (Number(v.stock) || 0), 0) || 0;
                 const primaryImg = product.images?.[0]?.url;
                 return (
                   <tr key={product.id} className="border-b border-border last:border-0 hover:bg-muted/20 transition-colors">

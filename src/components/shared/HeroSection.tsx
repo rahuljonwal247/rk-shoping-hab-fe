@@ -15,10 +15,10 @@ export function HeroSection() {
             Trusted by 2M+ customers worldwide
           </div>
           <h1 className="text-4xl lg:text-6xl font-semibold tracking-tight leading-tight mb-6">
-            Discover premium products from passionate sellers
+            Discover premium T-Shirts from passionate sellers
           </h1>
           <p className="text-lg text-background/70 mb-8 max-w-xl leading-relaxed">
-            ShopHub connects you with thousands of verified sellers offering unique, high-quality products — all in one place.
+            ShopHub connects you with verified sellers offering unique, high-quality T-Shirts — all in one place.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button asChild size="lg" variant="secondary">
@@ -26,7 +26,7 @@ export function HeroSection() {
                 Shop Now <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-background/30 text-background hover:bg-background/10">
+            <Button asChild size="lg" variant="ghost" className="border border-background/30 text-background hover:bg-background/10">
               <Link href="/register?role=SELLER">Start Selling</Link>
             </Button>
           </div>

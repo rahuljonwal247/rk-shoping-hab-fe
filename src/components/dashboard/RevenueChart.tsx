@@ -29,7 +29,7 @@ export function RevenueChart({ data, title = 'Revenue Over Time' }: Props) {
           <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}`} />
           <Tooltip
             contentStyle={{ background: 'hsl(var(--background))', border: '1px solid hsl(var(--border))', borderRadius: 8, fontSize: 12 }}
-            formatter={(v: number) => [`$${v.toFixed(2)}`, 'Revenue']}
+            formatter={(v: any) => [`$${Number(v).toFixed(2)}`, 'Revenue']}
           />
           <Area type="monotone" dataKey="revenue" stroke="hsl(var(--foreground))" strokeWidth={2} fill="url(#revenueGradient)" dot={false} />
         </AreaChart>

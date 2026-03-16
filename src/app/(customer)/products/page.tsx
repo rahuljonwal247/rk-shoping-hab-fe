@@ -32,7 +32,7 @@ export default function ProductsPage({ searchParams }: { searchParams: any }) {
           <h1 className="text-2xl font-semibold tracking-tight">All Products</h1>
           {data?.pagination && (
             <p className="text-sm text-muted-foreground mt-1">
-              {data.pagination.total.toLocaleString()} products found
+              {Number(data.pagination.total).toLocaleString()} products found
             </p>
           )}
         </div>
